@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+node_modules_broken_link/
+node_modules_partial/
+
+# Build and Tooling
+dist/
+dist-ssr/
+*.local
+.vite/
+.DS_Store
+
+# Testing and Coverage
+coverage/
+*.log
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDEs
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Vite / Vitest / Tooling junk
+*.mjs
+*.mjs.map
+vitest.config.ts.timestamp-*
+vite.config.ts.timestamp-*
+*.clean
+
+# Experimental / Scratch
+scratch/
+tlink
+test-perm.txt
+gemini-code-*.md
+
+# Large files / Documentation (Optional but recommended to keep out of code repo)
+# "International Journal of Computer Games Technology - 2010 - Marson - Automatic Real‐Time Generation of Floor Plans Based on.pdf"

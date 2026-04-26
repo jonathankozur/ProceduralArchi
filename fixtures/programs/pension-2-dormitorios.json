@@ -1,0 +1,128 @@
+{
+  "_meta": {
+    "name": "Pensión 2 dormitorios",
+    "description": "Unidad de alquiler: living, cocina, 2 dormitorios, baño y hall de circulación en planta 7×10 m.",
+    "envelope": { "x": 0, "y": 0, "width": 7, "height": 10 }
+  },
+  "site": {
+    "lot": { "x": 0, "y": 0, "width": 7, "height": 14 },
+    "buildableEnvelope": { "x": 0, "y": 0, "width": 7, "height": 10 },
+    "north": { "x": 0, "y": 1 },
+    "hemisphere": "SOUTH",
+    "frontEdge": "SOUTH",
+    "partyWalls": ["EAST", "WEST"],
+    "setbacks": {
+      "front": 4,
+      "rear": 0,
+      "side": 0,
+      "windowToPartyWallMin": 0
+    },
+    "entryPoint": { "x": 3.5, "y": 0 }
+  },
+  "program": {
+    "rooms": [
+      {
+        "id": "living",
+        "type": "LIVING_ROOM",
+        "targetArea": 18,
+        "minArea": 12,
+        "maxArea": 26,
+        "aspectRatio": { "min": 0.5, "max": 2.5 },
+        "requiresNaturalLight": false,
+        "requiresCrossVentilation": false,
+        "category": "SOCIAL"
+      },
+      {
+        "id": "kitchen",
+        "type": "KITCHEN",
+        "targetArea": 8,
+        "minArea": 5,
+        "maxArea": 13,
+        "aspectRatio": { "min": 0.4, "max": 3.0 },
+        "requiresNaturalLight": false,
+        "requiresCrossVentilation": false,
+        "category": "SERVICE"
+      },
+      {
+        "id": "bedroom-1",
+        "type": "BEDROOM",
+        "targetArea": 14,
+        "minArea": 9,
+        "maxArea": 20,
+        "aspectRatio": { "min": 0.5, "max": 2.0 },
+        "requiresNaturalLight": false,
+        "requiresCrossVentilation": false,
+        "category": "PRIVATE"
+      },
+      {
+        "id": "bedroom-2",
+        "type": "BEDROOM",
+        "targetArea": 12,
+        "minArea": 8,
+        "maxArea": 18,
+        "aspectRatio": { "min": 0.5, "max": 2.0 },
+        "requiresNaturalLight": false,
+        "requiresCrossVentilation": false,
+        "category": "PRIVATE"
+      },
+      {
+        "id": "bathroom",
+        "type": "BATHROOM",
+        "targetArea": 5,
+        "minArea": 3,
+        "maxArea": 9,
+        "aspectRatio": { "min": 0.3, "max": 3.0 },
+        "requiresNaturalLight": false,
+        "requiresCrossVentilation": false,
+        "category": "SERVICE"
+      },
+      {
+        "id": "hall",
+        "type": "HALL",
+        "targetArea": 13,
+        "minArea": 6,
+        "maxArea": 22,
+        "aspectRatio": { "min": 0.3, "max": 4.0 },
+        "requiresNaturalLight": false,
+        "requiresCrossVentilation": false,
+        "category": "CIRCULATION"
+      }
+    ],
+    "adjacency": [
+      { "from": "living", "to": "kitchen", "weight": 0.7 },
+      { "from": "living", "to": "hall", "weight": 0.8 },
+      { "from": "hall", "to": "bedroom-1", "weight": 0.6 },
+      { "from": "hall", "to": "bedroom-2", "weight": 0.6 },
+      { "from": "hall", "to": "bathroom", "weight": 0.5 }
+    ],
+    "connectionPolicy": {
+      "LIVING_ROOM": {
+        "KITCHEN": "ENCOURAGED",
+        "HALL": "ENCOURAGED",
+        "BEDROOM": "ALLOWED",
+        "BATHROOM": "ALLOWED"
+      },
+      "KITCHEN": {
+        "LIVING_ROOM": "ENCOURAGED",
+        "HALL": "ALLOWED"
+      },
+      "HALL": {
+        "LIVING_ROOM": "ENCOURAGED",
+        "KITCHEN": "ALLOWED",
+        "BEDROOM": "ALLOWED",
+        "BATHROOM": "ALLOWED"
+      },
+      "BEDROOM": {
+        "LIVING_ROOM": "ALLOWED",
+        "HALL": "ALLOWED",
+        "BEDROOM": "ALLOWED",
+        "BATHROOM": "ALLOWED"
+      },
+      "BATHROOM": {
+        "LIVING_ROOM": "ALLOWED",
+        "HALL": "ALLOWED",
+        "BEDROOM": "ALLOWED"
+      }
+    }
+  }
+}

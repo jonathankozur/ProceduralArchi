@@ -1,0 +1,98 @@
+{
+  "faces": {
+    "face-left": {
+      "id": "face-left",
+      "roomInstanceId": "living",
+      "roomType": "LIVING_ROOM",
+      "category": "SOCIAL",
+      "boundary": [
+        "wall-bottom-left",
+        "wall-interior",
+        "wall-top-left",
+        "wall-left"
+      ]
+    },
+    "face-right": {
+      "id": "face-right",
+      "roomInstanceId": "bedroom",
+      "roomType": "BEDROOM",
+      "category": "PRIVATE",
+      "boundary": [
+        "wall-bottom-right",
+        "wall-right",
+        "wall-top-right",
+        "wall-interior"
+      ]
+    }
+  },
+  "walls": {
+    "wall-bottom-left": {
+      "id": "wall-bottom-left",
+      "from": { "x": 0, "y": 0 },
+      "to": { "x": 5, "y": 0 },
+      "orientation": "HORIZONTAL",
+      "positiveSideFaceId": "face-left",
+      "boundaryType": "FRONT",
+      "openings": []
+    },
+    "wall-bottom-right": {
+      "id": "wall-bottom-right",
+      "from": { "x": 5, "y": 0 },
+      "to": { "x": 10, "y": 0 },
+      "orientation": "HORIZONTAL",
+      "positiveSideFaceId": "face-right",
+      "boundaryType": "FRONT",
+      "openings": []
+    },
+    "wall-right": {
+      "id": "wall-right",
+      "from": { "x": 10, "y": 0 },
+      "to": { "x": 10, "y": 4 },
+      "orientation": "VERTICAL",
+      "negativeSideFaceId": "face-right",
+      "boundaryType": "SIDE",
+      "openings": []
+    },
+    "wall-top-right": {
+      "id": "wall-top-right",
+      "from": { "x": 5, "y": 4 },
+      "to": { "x": 10, "y": 4 },
+      "orientation": "HORIZONTAL",
+      "negativeSideFaceId": "face-right",
+      "boundaryType": "REAR",
+      "openings": []
+    },
+    "wall-top-left": {
+      "id": "wall-top-left",
+      "from": { "x": 0, "y": 4 },
+      "to": { "x": 5, "y": 4 },
+      "orientation": "HORIZONTAL",
+      "negativeSideFaceId": "face-left",
+      "boundaryType": "REAR",
+      "openings": []
+    },
+    "wall-left": {
+      "id": "wall-left",
+      "from": { "x": 0, "y": 0 },
+      "to": { "x": 0, "y": 4 },
+      "orientation": "VERTICAL",
+      "positiveSideFaceId": "face-left",
+      "boundaryType": "SIDE",
+      "openings": []
+    },
+    "wall-interior": {
+      "id": "wall-interior",
+      "from": { "x": 5, "y": 0 },
+      "to": { "x": 5, "y": 4 },
+      "orientation": "VERTICAL",
+      "negativeSideFaceId": "face-left",
+      "positiveSideFaceId": "face-right",
+      "boundaryType": "INTERIOR",
+      "openings": []
+    }
+  },
+  "entryPoint": { "x": 1, "y": 0 },
+  "buildableEnvelope": { "x": 0, "y": 0, "width": 10, "height": 4 },
+  "unit": "meter",
+  "eps": 0.001
+}

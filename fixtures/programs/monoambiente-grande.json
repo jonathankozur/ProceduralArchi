@@ -1,0 +1,77 @@
+{
+  "_meta": {
+    "name": "Monoambiente grande",
+    "description": "Unidad compacta: living+cocina integrados, dormitorio y baño en planta 6×8 m.",
+    "envelope": { "x": 0, "y": 0, "width": 6, "height": 8 }
+  },
+  "site": {
+    "lot": { "x": 0, "y": 0, "width": 6, "height": 10 },
+    "buildableEnvelope": { "x": 0, "y": 0, "width": 6, "height": 8 },
+    "north": { "x": 0, "y": 1 },
+    "hemisphere": "SOUTH",
+    "frontEdge": "SOUTH",
+    "partyWalls": ["EAST", "WEST"],
+    "setbacks": {
+      "front": 2,
+      "rear": 0,
+      "side": 0,
+      "windowToPartyWallMin": 0
+    },
+    "entryPoint": { "x": 3, "y": 0 }
+  },
+  "program": {
+    "rooms": [
+      {
+        "id": "living",
+        "type": "LIVING_ROOM",
+        "targetArea": 24,
+        "minArea": 16,
+        "maxArea": 34,
+        "aspectRatio": { "min": 0.4, "max": 3.0 },
+        "requiresNaturalLight": false,
+        "requiresCrossVentilation": false,
+        "category": "SOCIAL"
+      },
+      {
+        "id": "bedroom",
+        "type": "BEDROOM",
+        "targetArea": 16,
+        "minArea": 10,
+        "maxArea": 24,
+        "aspectRatio": { "min": 0.4, "max": 2.5 },
+        "requiresNaturalLight": false,
+        "requiresCrossVentilation": false,
+        "category": "PRIVATE"
+      },
+      {
+        "id": "bathroom",
+        "type": "BATHROOM",
+        "targetArea": 8,
+        "minArea": 4,
+        "maxArea": 14,
+        "aspectRatio": { "min": 0.3, "max": 3.0 },
+        "requiresNaturalLight": false,
+        "requiresCrossVentilation": false,
+        "category": "SERVICE"
+      }
+    ],
+    "adjacency": [
+      { "from": "living", "to": "bedroom", "weight": 0.5 },
+      { "from": "bedroom", "to": "bathroom", "weight": 0.7 }
+    ],
+    "connectionPolicy": {
+      "LIVING_ROOM": {
+        "BEDROOM": "ALLOWED",
+        "BATHROOM": "ALLOWED"
+      },
+      "BEDROOM": {
+        "LIVING_ROOM": "ALLOWED",
+        "BATHROOM": "ALLOWED"
+      },
+      "BATHROOM": {
+        "LIVING_ROOM": "ALLOWED",
+        "BEDROOM": "ALLOWED"
+      }
+    }
+  }
+}

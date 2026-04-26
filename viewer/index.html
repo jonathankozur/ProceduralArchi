@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGES Engine | Architectural Console</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="glass">
+        <div class="logo">
+            AGES <span>ENGINE</span>
+        </div>
+        <div class="status-badge" id="engine-status">
+            Evolution Active
+        </div>
+        <div class="controls">
+            <button class="btn" id="btn-reset">Reset</button>
+            <button class="btn btn-primary" id="btn-toggle">Pause</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="viewport">
+            <svg id="canvas-svg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+                <g id="rooms-layer"></g>
+            </svg>
+        </section>
+
+        <aside class="sidebar glass">
+            <!-- Telemetry -->
+            <div class="panel-section glass">
+                <div class="panel-header">Telemetry</div>
+                <div class="telemetry-grid">
+                    <div class="metric">
+                        <span class="metric-label">Fitness Score</span>
+                        <span class="metric-value" id="val-fitness">0.942</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Iterations</span>
+                        <span class="metric-value" id="val-iterations">4,201</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Temperature</span>
+                        <span class="metric-value" id="val-temp">0.024</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Violations</span>
+                        <span class="metric-value" id="val-violations" style="color: var(--accent-error);">2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evolutionary Log -->
+            <div class="panel-section glass">
+                <div class="panel-header">Evolution Log</div>
+                <div class="log-container" id="log-feed">
+                    <!-- Log entries will be injected here -->
+                </div>
+            </div>
+
+            <!-- Program Info -->
+            <div class="panel-section glass" style="flex: 0 0 150px;">
+                <div class="panel-header">Current Program</div>
+                <div style="padding: 16px; font-size: 0.85rem;">
+                    <p style="color: var(--accent-cyan); font-weight: 600;">Vivienda Tira Bioclimática</p>
+                    <p style="color: var(--text-dim); margin-top: 4px;">Target Area: 120m²</p>
+                    <p style="color: var(--text-dim);">Lote: 10m x 20m</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="app.js" type="module"></script>
+</body>
+</html>

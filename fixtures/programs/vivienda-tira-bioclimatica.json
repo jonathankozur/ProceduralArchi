@@ -1,0 +1,191 @@
+{
+  "_meta": {
+    "name": "Vivienda Escalonada Bioclimática",
+    "description": "Vivienda en lote de 10x20m con Garage de ancho completo y retiro lateral 'mordido' mediante un ambiente de Patio Técnico.",
+    "envelope": { "x": 0, "y": 0, "width": 10, "height": 20 }
+  },
+  "site": {
+    "lot": { "x": 0, "y": 0, "width": 10, "height": 20 },
+    "buildableEnvelope": { "x": 0, "y": 0, "width": 10, "height": 20 },
+    "north": { "x": 1, "y": 0 },
+    "hemisphere": "SOUTH",
+    "frontEdge": "SOUTH",
+    "partyWalls": ["WEST", "NORTH"],
+    "setbacks": {
+      "front": 0,
+      "rear": 0,
+      "side": 0,
+      "windowToPartyWallMin": 4
+    },
+    "entryPoint": { "x": 5, "y": 19.8 }
+  },
+  "program": {
+    "rooms": [
+      {
+        "id": "garage",
+        "type": "GARAGE",
+        "targetArea": 45,
+        "minArea": 40,
+        "maxArea": 55,
+        "aspectRatio": { "min": 1.5, "max": 2.5 },
+        "requiresNaturalLight": false,
+        "requiresCrossVentilation": false,
+        "category": "SERVICE"
+      },
+      {
+        "id": "patio-lateral",
+        "type": "PATIO",
+        "targetArea": 62,
+        "minArea": 55,
+        "maxArea": 70,
+        "aspectRatio": { "min": 0.25, "max": 0.4 },
+        "requiresNaturalLight": false,
+        "requiresCrossVentilation": false,
+        "category": "EXTERIOR_SPACE",
+        "preferredOrientation": "EAST"
+      },
+      {
+        "id": "living",
+        "type": "LIVING_ROOM",
+        "targetArea": 17,
+        "minArea": 12,
+        "maxArea": 25,
+        "aspectRatio": { "min": 0.5, "max": 2.0 },
+        "requiresNaturalLight": true,
+        "requiresCrossVentilation": true,
+        "category": "SOCIAL"
+      },
+      {
+        "id": "dining",
+        "type": "DINING_ROOM",
+        "targetArea": 12,
+        "minArea": 10,
+        "maxArea": 18,
+        "aspectRatio": { "min": 0.5, "max": 2.0 },
+        "requiresNaturalLight": true,
+        "requiresCrossVentilation": false,
+        "category": "SOCIAL"
+      },
+      {
+        "id": "kitchen",
+        "type": "KITCHEN",
+        "targetArea": 9,
+        "minArea": 7,
+        "maxArea": 15,
+        "aspectRatio": { "min": 0.5, "max": 2.0 },
+        "requiresNaturalLight": true,
+        "requiresCrossVentilation": false,
+        "category": "SERVICE"
+      },
+      {
+        "id": "laundry",
+        "type": "LAUNDRY",
+        "targetArea": 6,
+        "minArea": 4,
+        "maxArea": 10,
+        "aspectRatio": { "min": 0.4, "max": 2.5 },
+        "requiresNaturalLight": false,
+        "requiresCrossVentilation": false,
+        "category": "SERVICE"
+      },
+      {
+        "id": "bedroom-master",
+        "type": "BEDROOM",
+        "targetArea": 12,
+        "minArea": 10,
+        "maxArea": 18,
+        "aspectRatio": { "min": 0.6, "max": 1.8 },
+        "requiresNaturalLight": true,
+        "requiresCrossVentilation": false,
+        "category": "PRIVATE"
+      },
+      {
+        "id": "bedroom-2",
+        "type": "BEDROOM",
+        "targetArea": 10,
+        "minArea": 8,
+        "maxArea": 14,
+        "aspectRatio": { "min": 0.6, "max": 1.8 },
+        "requiresNaturalLight": true,
+        "requiresCrossVentilation": false,
+        "category": "PRIVATE"
+      },
+      {
+        "id": "bedroom-3",
+        "type": "BEDROOM",
+        "targetArea": 10,
+        "minArea": 8,
+        "maxArea": 14,
+        "aspectRatio": { "min": 0.6, "max": 1.8 },
+        "requiresNaturalLight": true,
+        "requiresCrossVentilation": false,
+        "category": "PRIVATE"
+      },
+      {
+        "id": "bath-social",
+        "type": "BATHROOM",
+        "targetArea": 3,
+        "minArea": 2.5,
+        "maxArea": 5,
+        "aspectRatio": { "min": 0.5, "max": 2.0 },
+        "requiresNaturalLight": false,
+        "requiresCrossVentilation": false,
+        "category": "SOCIAL"
+      },
+      {
+        "id": "bath-private",
+        "type": "BATHROOM",
+        "targetArea": 5,
+        "minArea": 4,
+        "maxArea": 8,
+        "aspectRatio": { "min": 0.5, "max": 2.0 },
+        "requiresNaturalLight": false,
+        "requiresCrossVentilation": false,
+        "category": "PRIVATE"
+      },
+      {
+        "id": "circulation",
+        "type": "CIRCULATION",
+        "targetArea": 9,
+        "minArea": 6,
+        "maxArea": 15,
+        "aspectRatio": { "min": 0.25, "max": 4.0 },
+        "requiresNaturalLight": false,
+        "requiresCrossVentilation": false,
+        "category": "CIRCULATION"
+      }
+    ],
+    "adjacency": [
+      { "from": "garage", "to": "living", "weight": 0.8 },
+      { "from": "living", "to": "dining", "weight": 1.0, "hard": "MUST_CONNECT" },
+      { "from": "dining", "to": "kitchen", "weight": 0.9, "hard": "MUST_CONNECT" },
+      { "from": "kitchen", "to": "laundry", "weight": 0.7 },
+      { "from": "living", "to": "bath-social", "weight": 0.6 },
+      { "from": "bedroom-master", "to": "bath-private", "weight": 0.5 },
+      { "from": "bedroom-2", "to": "bath-private", "weight": 0.5 },
+      { "from": "bedroom-3", "to": "bath-private", "weight": 0.5 },
+      { "from": "living", "to": "patio-lateral", "weight": 0.8 },
+      { "from": "dining", "to": "patio-lateral", "weight": 0.8 },
+      { "from": "bedroom-master", "to": "patio-lateral", "weight": 0.8 },
+      { "from": "bedroom-2", "to": "patio-lateral", "weight": 0.8 },
+      { "from": "bedroom-3", "to": "patio-lateral", "weight": 0.8 }
+    ],
+    "connectionPolicy": {
+      "LIVING_ROOM": {
+        "DINING_ROOM": "ENCOURAGED",
+        "GARAGE": "ALLOWED",
+        "BATHROOM": "ALLOWED"
+      },
+      "DINING_ROOM": {
+        "KITCHEN": "ENCOURAGED",
+        "BEDROOM": "FORBIDDEN"
+      },
+      "KITCHEN": {
+        "LAUNDRY": "ENCOURAGED"
+      },
+      "BEDROOM": {
+        "BATHROOM": "ENCOURAGED"
+      }
+    }
+  }
+}

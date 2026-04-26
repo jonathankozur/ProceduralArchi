@@ -1,0 +1,88 @@
+{
+  "faces": {
+    "face-A": {
+      "id": "face-A",
+      "roomInstanceId": "kitchen",
+      "roomType": "KITCHEN",
+      "category": "SERVICE",
+      "boundary": ["wall-bot-A", "wall-shared", "wall-top-A", "wall-left-A"]
+    },
+    "face-B": {
+      "id": "face-B",
+      "roomInstanceId": "bedroom",
+      "roomType": "BEDROOM",
+      "category": "PRIVATE",
+      "boundary": ["wall-bot-B", "wall-right-B", "wall-top-B", "wall-shared"]
+    }
+  },
+  "walls": {
+    "wall-bot-A": {
+      "id": "wall-bot-A",
+      "from": { "x": 0, "y": 0 },
+      "to": { "x": 4, "y": 0 },
+      "orientation": "HORIZONTAL",
+      "positiveSideFaceId": "face-A",
+      "boundaryType": "FRONT",
+      "openings": []
+    },
+    "wall-bot-B": {
+      "id": "wall-bot-B",
+      "from": { "x": 4, "y": 0 },
+      "to": { "x": 8, "y": 0 },
+      "orientation": "HORIZONTAL",
+      "positiveSideFaceId": "face-B",
+      "boundaryType": "FRONT",
+      "openings": []
+    },
+    "wall-top-A": {
+      "id": "wall-top-A",
+      "from": { "x": 0, "y": 4 },
+      "to": { "x": 4, "y": 4 },
+      "orientation": "HORIZONTAL",
+      "negativeSideFaceId": "face-A",
+      "boundaryType": "REAR",
+      "openings": []
+    },
+    "wall-top-B": {
+      "id": "wall-top-B",
+      "from": { "x": 4, "y": 4 },
+      "to": { "x": 8, "y": 4 },
+      "orientation": "HORIZONTAL",
+      "negativeSideFaceId": "face-B",
+      "boundaryType": "REAR",
+      "openings": []
+    },
+    "wall-left-A": {
+      "id": "wall-left-A",
+      "from": { "x": 0, "y": 0 },
+      "to": { "x": 0, "y": 4 },
+      "orientation": "VERTICAL",
+      "positiveSideFaceId": "face-A",
+      "boundaryType": "SIDE",
+      "openings": []
+    },
+    "wall-right-B": {
+      "id": "wall-right-B",
+      "from": { "x": 8, "y": 0 },
+      "to": { "x": 8, "y": 4 },
+      "orientation": "VERTICAL",
+      "negativeSideFaceId": "face-B",
+      "boundaryType": "SIDE",
+      "openings": []
+    },
+    "wall-shared": {
+      "id": "wall-shared",
+      "from": { "x": 4, "y": 0 },
+      "to": { "x": 4, "y": 4 },
+      "orientation": "VERTICAL",
+      "negativeSideFaceId": "face-A",
+      "positiveSideFaceId": "face-B",
+      "boundaryType": "INTERIOR",
+      "openings": []
+    }
+  },
+  "entryPoint": { "x": 1, "y": 0 },
+  "buildableEnvelope": { "x": 0, "y": 0, "width": 8, "height": 4 },
+  "unit": "meter",
+  "eps": 0.001
+}
